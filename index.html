@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brew & Bliss | Coffee Shop</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='.9em' font-size='52'%3E%E2%98%95%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="#home">☕ Brew <span>&</span> Bliss</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  <nav id="mainNav">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a>
+    <a href="#contact">Contact</a>
+    <button class="cart-nav" id="openCart">Cart <span id="cartCount">0</span></button>
+    <a class="admin-link" href="admin.html">Admin</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <p class="eyebrow">FRESHLY BREWED • MADE WITH LOVE</p>
+      <h1>Your daily cup<br>of <em>happiness.</em></h1>
+      <p>Good coffee, warm moments, and a cozy place to slow down.</p>
+      <a class="button button-light" href="#menu">Explore the menu</a>
+    </div>
+  </section>
+
+  <section class="intro section" id="about">
+    <div>
+      <p class="eyebrow">OUR STORY</p>
+      <h2>A little pause<br>in your busy day.</h2>
+    </div>
+    <p>Brew & Bliss is a cozy neighborhood coffee shop serving carefully prepared coffee and comforting treats. Whether you're studying, catching up with friends, or taking a break, there's always a seat and a cup waiting for you.</p>
+  </section>
+
+  <section class="menu-section section" id="menu">
+    <div class="section-heading">
+      <div><p class="eyebrow">MADE FOR YOUR MOOD</p><h2>Our menu</h2></div>
+      <p>Find your new favorite sip.</p>
+    </div>
+    <div class="filters" id="filters">
+      <button class="filter active" data-category="All">All</button>
+      <button class="filter" data-category="Hot Coffee">Hot Coffee</button>
+      <button class="filter" data-category="Iced Coffee">Iced Coffee</button>
+      <button class="filter" data-category="Pastries">Pastries</button>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <section class="quote-banner">
+    <p>“Life happens, coffee helps.”</p><span>— Your friends at Brew & Bliss</span>
+  </section>
+
+  <section class="contact section" id="contact">
+    <div><p class="eyebrow">COME SAY HELLO</p><h2>Visit our café.</h2></div>
+    <div class="contact-details">
+      <p><strong>Location</strong><br>Hamtic, Antique, Philippines</p>
+      <p><strong>Opening hours</strong><br>Monday–Saturday · 8:00 AM–8:00 PM</p>
+      <p><strong>Contact</strong><br>0912-345-6789 · hello@brewandbliss.example</p>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="year"></span> Brew & Bliss Coffee Shop · Every cup tells a story.</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h2>Your cart</h2><button class="icon-button" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-bottom">
+    <div class="total-line"><span>Total</span><strong id="cartTotal">₱0.00</strong></div>
+    <button class="button button-dark full" id="checkoutButton">Proceed to checkout</button>
+    <p class="tiny">Demo checkout only. No real payment is collected.</p>
+  </div>
+</aside>
+
+<div class="modal-wrap" id="checkoutModal">
+  <div class="modal">
+    <div class="drawer-head"><h2>Checkout</h2><button class="icon-button" id="closeCheckout" aria-label="Close checkout">✕</button></div>
+    <form id="checkoutForm">
+      <label>Full name<input name="customer" required maxlength="70" placeholder="Your name"></label>
+      <label>Contact number<input name="phone" required type="tel" maxlength="20" placeholder="09XX XXX XXXX"></label>
+      <label>Order type<select name="orderType"><option>Pick-up</option><option>Dine-in</option></select></label>
+      <label>Notes (optional)<textarea name="notes" rows="3" maxlength="250" placeholder="Any special instructions?"></textarea></label>
+      <div class="total-line"><span>Order total</span><strong id="checkoutTotal">₱0.00</strong></div>
+      <button class="button button-dark full" type="submit">Place demo order</button>
+      <p class="tiny">Your demo order is saved in this browser only.</p>
+    </form>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
